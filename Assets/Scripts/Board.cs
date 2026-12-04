@@ -27,6 +27,8 @@ public class Board : MonoBehaviour
         SpawnTile();
 
         Refresh();
+
+        Debug.Log(string.Join(", ", SlideLine(new int[] { 2, 0, 2, 4 })));
     }
 
     void Refresh()
@@ -70,5 +72,40 @@ public class Board : MonoBehaviour
         {
             grid[cell.x, cell.y] = 4;
         }
+    }
+
+    int[] SlideLine(int [] line)
+    {
+        List<int> numbers = new List<int>();
+
+        foreach (int n in line)
+        {
+            if (n != 0)
+            {
+                numbers.Add(n);
+            }
+        }
+
+        List<int> result = new List<int>();
+
+        for (int i = 0; i < numbers.Count; i++)
+        {
+            if (i + 1 < numbers.Count && numbers[i] == numbers[i + 1])
+            {
+                result.Add(numbers[i] * 2);
+                i++;
+            }
+            else
+            {
+                result.Add(numbers[i]);
+            }
+        }
+
+        while (result.Count < size)
+        {
+            result.Add(0);
+        }
+
+        return result.ToArray();
     }
 }
