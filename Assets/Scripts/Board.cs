@@ -1,15 +1,18 @@
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class Board : MonoBehaviour
 {
     public Tile tilePrefab;
     public Transform gridParent;
     public int size = 4;
+    public TextMeshProUGUI scoreText;
 
     int[,] grid;
     Tile[,] tiles;
+    int score;
 
     void Start()
     {
@@ -59,6 +62,8 @@ public class Board : MonoBehaviour
                 tiles[x, y].SetValue(grid[x, y]);
             }
         }
+
+        scoreText.text = "Score: " + score;
     }
 
     void SpawnTile()
@@ -112,6 +117,7 @@ public class Board : MonoBehaviour
             if (i + 1 < numbers.Count && numbers[i] == numbers[i + 1])
             {
                 result.Add(numbers[i] * 2);
+                score += numbers[i] * 2;
                 i++;
             }
             else
