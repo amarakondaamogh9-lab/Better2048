@@ -36,6 +36,18 @@ public class Board : MonoBehaviour
         {
             MoveLeft();
         }
+        else if (Keyboard.current.rightArrowKey.wasPressedThisFrame || Keyboard.current.dKey.wasPressedThisFrame)
+        {
+            MoveRight();
+        }
+        else if (Keyboard.current.upArrowKey.wasPressedThisFrame || Keyboard.current.wKey.wasPressedThisFrame)
+        {
+            MoveUp();
+        }
+        else if (Keyboard.current.downArrowKey.wasPressedThisFrame || Keyboard.current.sKey.wasPressedThisFrame)
+        {
+            MoveDown();
+        }
     }
 
     void Refresh()
@@ -137,6 +149,99 @@ public class Board : MonoBehaviour
                     changed = true;
                 }
                 grid[x, y] = result[x];
+            }
+        }
+
+        if (changed)
+        {
+            SpawnTile();
+            Refresh();
+        }
+    }
+
+    void MoveRight()
+    {
+        bool changed = false;
+
+        for (int y = 0; y < size; y++)
+        {
+            int[] row = new int[size];
+            for (int x = 0; x < size; x++)
+            {
+                row[x] = grid[size - 1 - x, y];
+            }
+
+            int[] result = SlideLine(row);
+
+            for (int x = 0; x < size; x++)
+            {
+                if (grid[size - 1 - x, y] != result[x])
+                {
+                    changed = true;
+                }
+                grid[size - 1 - x, y] = result[x];
+            }
+        }
+
+        if (changed)
+        {
+            SpawnTile();
+            Refresh();
+        }
+    }
+
+    void MoveUp()
+    {
+        bool changed = false;
+
+        for (int x = 0; x < size; x++)
+        {
+            int[] column = new int[size];
+            for (int y = 0; y < size; y++)
+            {
+                column[y] = grid[x, y];
+            }
+
+            int[] result = SlideLine(column);
+
+            for (int y = 0; y < size; y++)
+            {
+                if (grid[x, y] != result[y])
+                {
+                    changed = true;
+                }
+                grid[x, y] = result[y];
+            }
+        }
+
+        if (changed)
+        {
+            SpawnTile();
+            Refresh();
+        }
+    }
+
+    void MoveDown()
+    {
+        bool changed = false;
+
+        for (int x = 0; x < size; x++)
+        {
+            int[] column = new int[size];
+            for (int y = 0; y < size; y++)
+            {
+                column[y] = grid[x, size - 1 - y];
+            }
+
+            int[] result = SlideLine(column);
+
+            for (int y = 0; y < size; y++)
+            {
+                if (grid[x, size - 1 - y] != result[y])
+                {
+                    changed = true;
+                }
+                grid[x, size - 1 - y] = result[y];
             }
         }
 
