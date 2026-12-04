@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class Board : MonoBehaviour
 {
@@ -9,13 +10,17 @@ public class Board : MonoBehaviour
     public Transform gridParent;
     public int size = 4;
     public TextMeshProUGUI scoreText;
+    public GameObject gameOverPanel;
 
     int[,] grid;
     Tile[,] tiles;
     int score;
+    bool isGameOver;
 
     void Start()
     {
+        gameOverPanel.SetActive(false);
+        
         grid = new int[size, size];
         tiles = new Tile[size, size];
 
@@ -35,6 +40,11 @@ public class Board : MonoBehaviour
 
     void Update()
     {
+        if (isGameOver)
+        {
+            return;
+        }
+        
         if (Keyboard.current.leftArrowKey.wasPressedThisFrame || Keyboard.current.aKey.wasPressedThisFrame)
         {
             MoveLeft();
@@ -162,6 +172,11 @@ public class Board : MonoBehaviour
         {
             SpawnTile();
             Refresh();
+
+            if (!CanMove())
+            {
+                GameOver();
+            }
         }
     }
 
@@ -193,6 +208,11 @@ public class Board : MonoBehaviour
         {
             SpawnTile();
             Refresh();
+
+            if (!CanMove())
+            {
+                GameOver();
+            }
         }
     }
 
@@ -224,6 +244,11 @@ public class Board : MonoBehaviour
         {
             SpawnTile();
             Refresh();
+
+            if (!CanMove())
+            {
+                GameOver();
+            }
         }
     }
 
@@ -255,6 +280,48 @@ public class Board : MonoBehaviour
         {
             SpawnTile();
             Refresh();
+
+            if (!CanMove())
+            {
+                GameOver();
+            }
         }
+    }
+
+    bool CanMove()
+    {
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                if (grid[x, y] == 0)
+                {
+                    return true;
+                }
+
+                if (x + 1 < size && grid[x, y] == grid[x + 1, y])
+                {
+                    return true;
+                }
+
+                if (y + 1 < size && grid[x, y] == grid[x, y + 1])
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    void GameOver()
+    {
+        isGameOver = true;
+        gameOverPanel.SetActive(true);
+    }
+
+    public void Restart()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
