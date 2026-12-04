@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.InputSystem;
 
 public class Board : MonoBehaviour
 {
@@ -27,8 +28,14 @@ public class Board : MonoBehaviour
         SpawnTile();
 
         Refresh();
+    }
 
-        Debug.Log(string.Join(", ", SlideLine(new int[] { 2, 0, 2, 4 })));
+    void Update()
+    {
+        if (Keyboard.current.leftArrowKey.wasPressedThisFrame || Keyboard.current.aKey.wasPressedThisFrame)
+        {
+            MoveLeft();
+        }
     }
 
     void Refresh()
@@ -107,5 +114,36 @@ public class Board : MonoBehaviour
         }
 
         return result.ToArray();
+    }
+
+    void MoveLeft()
+    {
+        bool changed = false;
+
+        for (int y = 0; y < size; y++)
+        {
+            int[] row = new int[size];
+            for (int x = 0; x < size; x++)
+            {
+                row[x] = grid [x, y];
+            }
+
+            int[] result = SlideLine(row);
+
+            for (int x = 0; x < size; x++)
+            {
+                if (grid[x, y] != result[x])
+                {
+                    changed = true;
+                }
+                grid[x, y] = result[x];
+            }
+        }
+
+        if (changed)
+        {
+            SpawnTile();
+            Refresh();
+        }
     }
 }
